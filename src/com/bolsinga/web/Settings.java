@@ -41,6 +41,10 @@ public interface Settings {
   public String getIco();
   public String getWebClipIcon();
   public String getLargeImage();
+  // The app's App Store ID, or null if there is none.
+  public String getAppleAppID();
+  // The bundle ID of the app's App Clip, or null if there is none.
+  public String getAppClipBundleID();
   public Image getLogoImage();
   public String getCssFile();
   public String getRssFile();

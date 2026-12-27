@@ -43,6 +43,15 @@ public class SettingsProperties implements com.bolsinga.web.Settings {
     fLogoImage = createImage(properties, "logoImage");
   }
 
+  // Null if the property is missing or blank.
+  private String getOptionalProperty(final String key) {
+    String value = fProperties.getProperty(key);
+    if (value == null || value.isBlank()) {
+      return null;
+    }
+    return value.trim();
+  }
+
   public String getContact() {
     return fProperties.getProperty("contact");
   }
@@ -57,6 +66,14 @@ public class SettingsProperties implements com.bolsinga.web.Settings {
 
   public String getLargeImage() {
     return fProperties.getProperty("largeImage");
+  }
+
+  public String getAppleAppID() {
+    return getOptionalProperty("appleAppID");
+  }
+
+  public String getAppClipBundleID() {
+    return getOptionalProperty("appClipBundleID");
   }
 
   public Image getLogoImage() {
