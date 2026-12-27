@@ -1,6 +1,6 @@
 # RFC 003: Generating the site
 
-Status: Describes existing behavior · Updated: 2026-11-24 · Code: `src/com/bolsinga/site/Main.java`,
+Status: Describes existing behavior · Updated: 2026-12-26 · Code: `src/com/bolsinga/site/Main.java`,
 `src/com/bolsinga/web`, `src/com/bolsinga/music`, `src/com/bolsinga/diary`, `src/com/bolsinga/rss`,
 `src/com/bolsinga/ical`
 
@@ -102,14 +102,20 @@ Music + Diary
 - Every page and redirect page has `og:type`, an [Open Graph](https://ogp.me/#types) type. The
   redirect pages of diary entries and shows, which may have a comment, are `article`; every other
   page is `website`, the type for a page that is nothing more specific (`RedirectFactory.getType`).
+- With the `appleAppID` setting, every page and redirect page has an `apple-itunes-app` tag, for
+  Safari's Smart App Banner for the `bolsinga/site` app and the card for its App Clip. The App Clip
+  opens `bands/`, `venues/` and `dates/` pages; the others get the banner. `appleAppID` is the app's
+  App Store ID, the number in `apps.apple.com/app/id<number>`; without it there is no tag.
+  `appClipBundleID` is the App Clip's bundle ID, `gdb.SiteApp.Clip`; without it the tag names only
+  the app, for the banner.
 - A venue's Apple Maps link (`Util.getMapsURL`) uses its `mapKitID`. Without one, it searches for
   the street, city and state, URL-encoded as one query value, so an `&` in the street is `%26`.
 
-Every page has the same header: icon, CSS, RSS link, `og:` tags, a navigator of nine sections,
-and a DuckDuckGo search form (`Util.getSearchForm`). The site's domain is the last two parts of the
-host in the `root` setting (`https://www.bolsinga.com` gives `bolsinga.com`), or the whole `root`
-if it has no such host. The search form is limited to that domain, and the page title is built from
-it and the `sitepagetitle` resource.
+Every page has the same header: icon, CSS, RSS link, `og:` tags, the `apple-itunes-app` tag if there
+is one, a navigator of nine sections, and a DuckDuckGo search form (`Util.getSearchForm`). The
+site's domain is the last two parts of the host in the `root` setting (`https://www.bolsinga.com`
+gives `bolsinga.com`), or the whole `root` if it has no such host. The search form is limited to
+that domain, and the page title is built from it and the `sitepagetitle` resource.
 
 ## What each page uses
 
@@ -142,7 +148,8 @@ Artist pages list shows in `Music.getShows()` order. Both readers sort shows wit
 `SettingsProperties`: `contact`, `ico`, `webClipIcon`, `largeImage`,
 `logoImage.{location,width,height,alt}`, `cssFile`, `rssFile`, `diaryCount`, `recentCount`, `root`,
 `rssDescription`, `icalName`, `linksTitle`, `friendsTitle`, `showTime`, `copyrightStartYear`,
-`diaryEntryTime`, `diaryJsonFile`, `musicJsonFile`, `showsJsonFile`.
+`diaryEntryTime`, `diaryJsonFile`, `musicJsonFile`, `showsJsonFile`, and the optional
+`appleAppID` and `appClipBundleID`.
 
 The site's own words (titles, formats, labels) are in `src/properties/config.properties`, which the
 build copies to `web.properties` with the build ID filled in.

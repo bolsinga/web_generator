@@ -72,6 +72,7 @@ public abstract class RecordDocumentCreator implements Backgroundable {
     h.setPrettyPrint(true);
     h.addElement(Util.getIconLink());
     h.addElement(Util.getWebClipIcon());
+    addAppMeta(h);
 
     h.addElement(new Meta().setContent(Util.toHTMLSafe(factory.getTitle())).addAttribute("property", "og:title"));
     String description = factory.getDescription();
@@ -107,6 +108,24 @@ public abstract class RecordDocumentCreator implements Backgroundable {
     return sb.toString();
   }
 
+  // Safari's Smart App Banner for the app, and its App Clip's card. The App Clip opens the redirect
+  // pages' URLs, so they need this as much as the pages they redirect to.
+  private static void addAppMeta(final Head h) {
+    String appID = Util.getSettings().getAppleAppID();
+    if (appID == null) {
+      return;
+    }
+    StringBuilder sb = new StringBuilder("app-id=");
+    sb.append(appID);
+    String appClipBundleID = Util.getSettings().getAppClipBundleID();
+    if (appClipBundleID != null) {
+      sb.append(", app-clip-bundle-id=");
+      sb.append(appClipBundleID);
+      sb.append(", app-clip-display=card");
+    }
+    h.addElement(new Meta().setContent(sb.toString()).setName("apple-itunes-app"));
+  }
+
   protected abstract String getCopyright();
   
   protected String getMainDivClass() {
@@ -130,6 +149,7 @@ public abstract class RecordDocumentCreator implements Backgroundable {
     h.setPrettyPrint(true);
     h.addElement(Util.getIconLink());
     h.addElement(Util.getWebClipIcon());
+    addAppMeta(h);
     h.addElement(fLinks.getLinkToRSS());
     h.addElement(fLinks.getLinkToStyleSheet());
 
